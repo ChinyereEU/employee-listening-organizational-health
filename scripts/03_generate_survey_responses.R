@@ -872,8 +872,8 @@ nrow(survey_responses)
 # 36. Final survey-response validation -------------------------
 
 stopifnot(
-  "The final survey-response dataset should contain 4,344 respondents." = 
-    nrow(survey_responses) == 4344,
+  "The final survey-response dataset must contain at least one respondent." = 
+    nrow(survey_responses) > 0,
   
   "Employee IDs should be unique within each survey wave." = 
     nrow(

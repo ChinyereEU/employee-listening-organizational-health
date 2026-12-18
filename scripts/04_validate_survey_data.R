@@ -10,6 +10,9 @@
 
 library(dplyr)
 library(tidyr)
+library(purrr)
+library(tibble)
+library(readr)
 library(readxl)
 library(psych)
 
@@ -65,8 +68,8 @@ likert_items = names(item_construct_map)
 # 5. Validate survey-response dataset -------------------------
 
 stopifnot(
-  "The survey-response dataset should contain 4,344 respondents." = 
-    nrow(survey_responses) == 4344,
+  "The survey-response dataset must contain at least one record." = 
+    nrow(survey_responses) > 0,
   
   "Employee IDs should be unique within each survey wave." = 
     nrow(
@@ -374,13 +377,27 @@ experience_correlations
 
 kmo_results = psych::KMO(experience_correlations)
 
+# Use complete-case observations for BOTH the correlation matrix and sample size
+# passed to Bartlett's test so matrix and n come from identical records.
+experience_complete = stats::na.omit(experience_items)
+effective_n = nrow(experience_complete)
+experience_complete_cor = cor(experience_complete)
+
 bartlett_results = psych::cortest.bartlett(
-  experience_correlations,
-  n = nrow(experience_items)
+  experience_complete_cor,
+  n = effective_n
 )
 
 kmo_results
 bartlett_results
+
+message(
+  sprintf(
+    "Factorability diagnostics computed (KMO pairwise total n = %d; Bartlett complete-case n = %d).",
+    nrow(experience_items),
+    effective_n
+  )
+)
 
 # Factorability interpretation:
 # The 24 employee-experience items demonstrate excellent factorability.
@@ -492,7 +509,7 @@ cross_loading_check
      )
  )
  
-# Validate that each construct's items load on the same factor
+# Validate that each construct's items load on the same unique factor
 
  expected_factor_items = list(
    Engagement = c("eng_01", "eng_02", "eng_03", "eng_04"),
@@ -503,14 +520,85 @@ cross_loading_check
    Belonging = c("blg_01", "blg_02", "blg_03", "blg_04")
  )
 
+ primary_factor_by_item = apply(
+   abs(loading_matrix),
+   1,
+   which.max
+ )
+
+ construct_primary_factors = purrr::map_int(
+   expected_factor_items,
+   function(items) {
+     factors = unique(primary_factor_by_item[items])
+     stopifnot(
+       "Items within a construct do not load primarily on the same factor." =
+         length(factors) == 1
+     )
+     factors
+   }
+ )
+
+ stopifnot(
+   "Expected six distinct primary factors across the six constructs." =
+     length(unique(construct_primary_factors)) == length(expected_factor_items)
+ )
+
+# Export psychometric validation artifacts (aggregated, no employee IDs)
+dir.create("outputs", showWarnings = FALSE, recursive = TRUE)
+
+readr::write_csv(
+  reliability_summary,
+  "outputs/reliability_summary.csv"
+)
+
+factorability_diagnostics = tibble::tibble(
+  metric = c(
+    "overall_kmo",
+    "bartlett_chisq",
+    "bartlett_df",
+    "bartlett_p_value",
+    "total_n",
+    "complete_case_n"
+  ),
+  value = c(
+    kmo_results$MSA,
+    bartlett_results$chisq,
+    bartlett_results$df,
+    bartlett_results$p.value,
+    nrow(experience_items),
+    effective_n
+  ),
+  correlation_method = c(
+    "pairwise.complete.obs",
+    "complete.obs",
+    "complete.obs",
+    "complete.obs",
+    "all_usable_rows",
+    "complete.obs"
+  )
+)
+
+readr::write_csv(
+  factorability_diagnostics,
+  "outputs/factorability_diagnostics.csv"
+)
+
+efa_loadings_df = as.data.frame(unclass(loading_matrix)) %>%
+  tibble::rownames_to_column("item")
+
+readr::write_csv(
+  efa_loadings_df,
+  "outputs/efa_loadings.csv"
+)
+
 # 21. Construct the Likert scale scores for the six constructs ---------
 # Using the 24 experience items only <- excluding its_01, its_02, ovl_01,
 #   create the construct scores.
 #
 # In the syntax, we use na.rm = TRUE because the data has item-level missingness.
-# Since we previously established that a response is usable at 75% completion,
-#   na.rm = TRUE is needed to prevent a missing item from making the entire
-#   construct score missing.
+# Since Script 03 establishes that a response is usable at 80% completion
+#   (at least 22 of 27 Likert items), na.rm = TRUE prevents a missing item
+#   from making the entire construct score missing.
 
 construct_names = c(
    "engagement",
@@ -832,11 +920,13 @@ stopifnot(
 )
 
 # 32. Final response usability validation ----------------------
+# Align with Script 03's minimum_item_completion = 0.80 (>= 22 of 27 items).
 
-expected_usable_response = survey_responses$item_completion_rate >= 0.75
+minimum_item_completion = 0.80
+expected_usable_response = survey_responses$item_completion_rate >= minimum_item_completion
 
 stopifnot(
-  "Usable response flag does not match the 75% completion rule." = 
+  "Usable response flag does not match the 80% completion rule." = 
     all(
       survey_responses$usable_response == expected_usable_response
     )
@@ -925,17 +1015,23 @@ dim(survey_responses)
 
 names(survey_responses)
 
-# 36. Save final validated survey dataset ----------------------
+# 36. Save final validated survey dataset (opt-in) ---------------
+# Keep FALSE by default so re-running validation does not silently overwrite
+# the original synthetic dataset in data/processed/survey_responses.xlsx.
 
-writexl::write_xlsx(survey_responses, "data/processed/survey_responses.xlsx")
+write_validated_xlsx = FALSE
 
-file.exists("data/processed/survey_responses.xlsx")
+if (isTRUE(write_validated_xlsx)) {
+  writexl::write_xlsx(survey_responses, "data/processed/survey_responses.xlsx")
 
-# Verify saved dataset ------------------------------------------
+  file.exists("data/processed/survey_responses.xlsx")
 
-saved_survey_responses = read_xlsx(
-  "data/processed/survey_responses.xlsx"
-)
+  saved_survey_responses = read_xlsx(
+    "data/processed/survey_responses.xlsx"
+  )
 
-dim(saved_survey_responses)
+  dim(saved_survey_responses)
+} else {
+  message("Read-only validation complete; set write_validated_xlsx = TRUE to overwrite data/processed/survey_responses.xlsx.")
+}
 

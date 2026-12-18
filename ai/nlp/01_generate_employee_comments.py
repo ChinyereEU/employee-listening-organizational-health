@@ -13,7 +13,7 @@ from pathlib import Path
 
 SEED = 20261021
 INPUT_PATH = Path("data/processed/survey_responses.csv")
-OUTPUT_PATH = Path("ai/outputs/synthetic_employee_comments.csv")
+OUTPUT_PATH = Path("ai/outputs/private/synthetic_employee_comments.csv")
 
 SCALES = {
     "engagement": "engagement",

@@ -35,6 +35,11 @@ _site/
 # Excel files
 *.xltx
 
+# Private / individual-level outputs (never commit)
+outputs/private/
+outputs/final_test_predictions.csv
+ai/outputs/private/
+
 # CSV files
 outputs/final_model_coefficients.csv
 

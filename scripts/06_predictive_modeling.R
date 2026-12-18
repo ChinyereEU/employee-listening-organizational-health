@@ -452,18 +452,20 @@ write_csv(
 )
 
 stopifnot(
-  # "Final model coefficients were not saved." =
-  #   file.exists(
-  #     "outputs/final_model_coefficients.csv"
-  #   ),
-  
   "Final model summary was not saved." =
     file.exists(
       "outputs/final_model_summary.csv"
     )
 )
 
-# Save final test-set predictions --------------------------------
+# Save final test-set predictions (PRIVATE — Git-ignored) --------
+# Contains employee_id and individual predictions; never commit to public outputs.
+
+dir.create(
+  "outputs/private",
+  showWarnings = FALSE,
+  recursive = TRUE
+)
 
 final_test_predictions = testing_data %>%
   select(
@@ -474,7 +476,40 @@ final_test_predictions = testing_data %>%
 
 write_csv(
   final_test_predictions,
-  "outputs/final_test_predictions.csv"
+  "outputs/private/final_test_predictions.csv"
+)
+
+# Save privacy-compliant aggregated calibration summary ----------
+# Applies documented reporting thresholds (<10 Suppressed, 10-19 caution, 20+ reportable).
+
+minimum_reporting_n = 10
+
+prediction_calibration_summary = testing_data %>%
+  mutate(
+    error = final_predicted_intent_to_stay - intent_to_stay
+  ) %>%
+  group_by(intent_to_stay) %>%
+  summarise(
+    n = n(),
+    mean_predicted = mean(final_predicted_intent_to_stay),
+    mean_error = mean(error),
+    mae = mean(abs(error)),
+    .groups = "drop"
+  ) %>%
+  mutate(
+    reporting_status = case_when(
+      n < minimum_reporting_n ~ "Suppressed",
+      n <= 19 ~ "Reportable with caution",
+      TRUE ~ "Fully reportable"
+    ),
+    mean_predicted = if_else(n < minimum_reporting_n, NA_real_, mean_predicted),
+    mean_error = if_else(n < minimum_reporting_n, NA_real_, mean_error),
+    mae = if_else(n < minimum_reporting_n, NA_real_, mae)
+  )
+
+write_csv(
+  prediction_calibration_summary,
+  "outputs/prediction_calibration_summary.csv"
 )
 
 # 21. Final Script 06 validation ---------------------------------

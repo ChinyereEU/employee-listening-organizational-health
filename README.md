@@ -89,11 +89,11 @@ Because the data are synthetic, these findings describe patterns within the simu
 
 The survey measurement framework was evaluated before substantive analysis.
 
-- Cronbach's alpha values across the six constructs ranged from **0.754 to 0.780**.
-- Overall KMO was **0.90**.
-- Bartlett's test of sphericity was significant (`χ² = 29,381.6`, `df = 276`, `p < .001`).
+- Cronbach's alpha values across the six constructs ranged from **0.754 to 0.780** (`outputs/reliability_summary.csv`).
+- Overall KMO was **0.90** (`0.8976`, pairwise `n = 4,344`).
+- Bartlett's test of sphericity was significant under both the historical baseline (`χ² = 29,381.6`, `df = 276`, `p < .001`, using `total_n = 4,344`) and the Phase 1 complete-case audit (`χ² = 13,927.18`, `df = 276`, `p < .001`, using matching complete-case correlation matrix and `complete_case_n = 2,044`; see `outputs/factorability_diagnostics.csv`).
 - Parallel analysis supported a six-factor structure.
-- Exploratory factor analysis supported the intended six-construct measurement structure.
+- Exploratory factor analysis supported the intended six-construct measurement structure (`outputs/efa_loadings.csv`).
 
 Survey reporting uses a minimum threshold of **10 usable responses** for organizational groups. Groups below the threshold would be suppressed rather than reported.
 
@@ -115,7 +115,8 @@ The project does not claim that synthetic findings generalize to real organizati
 
 ## Tools
 
-- R
+- R (`scripts/R_ENVIRONMENT.md`)
+- Python 3.10+ (`ai/requirements.txt`)
 - Excel
 - Git and GitHub
 
@@ -124,6 +125,14 @@ The project does not claim that synthetic findings generalize to real organizati
 ```text
 employee-listening-organizational-health/
 ├── README.md
+├── ai/
+│   ├── README.md
+│   ├── requirements.txt
+│   ├── nlp/
+│   │   ├── 01_generate_employee_comments.py
+│   │   └── 02_validate_generated_employee_comments.py
+│   └── outputs/
+│       └── private/          # Git-ignored linked synthetic comments
 ├── assets/
 ├── data/
 │   ├── processed/
@@ -132,6 +141,7 @@ employee-listening-organizational-health/
 ├── docs/
 ├── figures/
 ├── outputs/
+│   └── private/              # Git-ignored individual-level test predictions
 ├── reports/
 └── scripts/
     ├── 01_generate_population.R
@@ -141,4 +151,13 @@ employee-listening-organizational-health/
     ├── 05_organizational_analysis.R
     ├── 06_predictive_modeling.R
     ├── 07_reporting_outputs.R
-    └── 08_export_reference_csvs.R
+    ├── 08_export_reference_csvs.R
+    ├── 09_export_processed_csvs.R
+    └── R_ENVIRONMENT.md
+```
+
+## Privacy & Output Separation (Phase 1)
+
+- Individual-level predictions (`outputs/private/final_test_predictions.csv`) and linked synthetic employee comments (`ai/outputs/private/synthetic_employee_comments.csv`) are stored under Git-ignored `private/` directories.
+- Public `outputs/` contains only aggregated, non-identifiable analytical tables, including `reliability_summary.csv`, `factorability_diagnostics.csv`, `efa_loadings.csv`, and `prediction_calibration_summary.csv` (with `n < 10` values actively masked to `NA`).
+- Historical v1 baseline results remain preserved unchanged; employee-grouped/temporal validation, full AI qualitative classification, and interactive Streamlit reporting are planned for subsequent phases.

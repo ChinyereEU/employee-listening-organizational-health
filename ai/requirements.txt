@@ -1,0 +1,3 @@
+# Phase 1 AI-forward scripts use Python standard library only (Python >= 3.10).
+# Tested with Python 3.14.2.
+# Add pinned NLP/Streamlit packages here in subsequent phases.
