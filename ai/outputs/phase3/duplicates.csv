@@ -1,0 +1,4 @@
+corpus,rows,distinct_raw,distinct_normalized,exact_repeat_pct,normalized_duplicate_member_pct,near_nonidentical_member_pct,near_distinct_pairs
+original_ai,4344,51,51,98.82596685082873,99.93093922651934,0.0,0
+v2,4344,2199,2199,49.37845303867403,62.40791896869245,73.08931860036833,1674
+challenge,84,84,84,0.0,0.0,0.0,0

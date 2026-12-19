@@ -1,0 +1,2 @@
+seed,python,source_sha256,pretrained_model,pretrained_version,numpy,scipy,scikit-learn,joblib,threadpoolctl,spacy,en_core_web_md
+20261218,3.12.0,a02139a5c0e96f3f556d75aaca7b5a807089d5323403c407858fd6bc6a940a9d,en_core_web_md,3.8.0,2.3.4,1.16.2,1.7.2,1.5.2,3.6.0,3.8.7,3.8.0

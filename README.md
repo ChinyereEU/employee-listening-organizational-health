@@ -4,7 +4,9 @@ A synthetic employee-listening analytics project examining employee experience, 
 
 ## Project Status
 
-**Historical analysis complete · Phase 2 quality checks passed**
+**Phase 3 qualitative analysis under review**
+
+The [Phase 3 implementation report](docs/phase3.md) compares two local text classifiers on synthetic comments, including a separately authored challenge set. See [aggregate results](ai/outputs/phase3/) for the evaluation and review coverage.
 
 See [Phase 2 methods and findings](docs/phase2.md) for employee-grouped and temporal validation, wave-specific measurement, and disclosure controls. The original analysis below remains the historical benchmark. Use only the reviewed aggregate [Phase 2 outputs](outputs/phase2/) for new reporting. Historical files include synthetic employee records and row-level plots.
 
@@ -162,4 +164,4 @@ employee-listening-organizational-health/
 
 - Individual-level predictions (`outputs/private/final_test_predictions.csv`) and linked synthetic employee comments (`ai/outputs/private/synthetic_employee_comments.csv`) are stored under Git-ignored `private/` directories.
 - Public `outputs/` contains only aggregated, non-identifiable analytical tables, including `reliability_summary.csv`, `factorability_diagnostics.csv`, `efa_loadings.csv`, and `prediction_calibration_summary.csv` (with `n < 10` values actively masked to `NA`).
-- Historical v1 baseline results remain preserved unchanged; Phase 2 adds employee-grouped and temporal validation. AI classification and Streamlit remain future work.
+- Historical v1 baseline results remain preserved unchanged; Phase 2 adds employee-grouped and temporal validation. Phase 3 evaluates synthetic comment classification. Streamlit remains future work.

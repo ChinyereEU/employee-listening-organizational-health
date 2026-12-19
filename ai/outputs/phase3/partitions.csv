@@ -1,0 +1,5 @@
+split,rows,employees,quarantined,multi_theme,min_words,max_words
+train,2606,1815,0,843,2,21
+dev,645,454,0,211,4,23
+test,1093,756,0,335,3,24
+challenge,84,0,0,24,4,21
