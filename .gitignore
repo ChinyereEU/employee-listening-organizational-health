@@ -53,3 +53,7 @@ tableau/
 .venv/
 __pycache__/
 *.pyc
+
+# Dedicated local application environment
+.venv-platform/
+meridian-app.zip

@@ -2,15 +2,69 @@
 
 A synthetic employee-listening analytics project examining employee experience, organizational differences, survey measurement quality, and associations with intent to stay.
 
-## Project Status
+## About the Project
 
-**Phase 3 qualitative analysis under review**
+**Chinyere E. Ugwuanyi** · [GitHub repository](https://github.com/ChinyereEU/employee-listening-organizational-health) · [LinkedIn](https://www.linkedin.com/in/chinyere-ugwuanyi)
 
-The [Phase 3 implementation report](docs/phase3.md) compares two local text classifiers on synthetic comments, including a separately authored challenge set. See [aggregate results](ai/outputs/phase3/) for the evaluation and review coverage.
+Meridian Workforce Solutions is a fictional organization. Chinyere E. Ugwuanyi created this independent analytics portfolio project using synthetic employee records, survey responses and comments. The project demonstrates survey measurement, longitudinal analysis, model validation and privacy-conscious reporting. Its findings illustrate research methods and do not describe an actual workforce.
 
-See [Phase 2 methods and findings](docs/phase2.md) for employee-grouped and temporal validation, wave-specific measurement, and disclosure controls. The original analysis below remains the historical benchmark. Use only the reviewed aggregate [Phase 2 outputs](outputs/phase2/) for new reporting. Historical files include synthetic employee records and row-level plots.
+## Meridian listening platform
 
-This project demonstrates an end-to-end employee-listening and organizational-health analytics workflow, from synthetic data generation and survey validation through organizational analysis, predictive modeling, privacy-conscious reporting, and stakeholder communication.
+**Phase 4 is the completed Streamlit prototype.** Explore two synthetic employee survey waves through seven pages covering participation, experience, change, intent to stay, experimental text analysis, measurement and privacy. The platform reads precomputed aggregate results. The full repository contains synthetic employee-level source files and historical artifacts, so distribute only the app package.
+
+![Meridian executive overview](docs/screenshots/overview.png)
+
+### Install and launch
+
+From the project root, use a dedicated Python 3.12 environment. The following commands work on macOS or Linux.
+
+```sh
+python3.12 -m venv .venv-platform
+source .venv-platform/bin/activate
+python -m pip install -r app/requirements.txt
+cd app
+python -m streamlit run main.py --server.address 127.0.0.1 --server.port 8501
+```
+
+Open [Meridian locally](http://127.0.0.1:8501). Stop with Control-C. Start inside app/ so Streamlit loads its local configuration. The dashboard requires no paid services, R runtime or language model installation.
+
+### Using the app
+
+1. Start on Executive Overview and choose a survey wave. The choice carries across Experience and Measurement. Hover over a dimension or focus it with Tab to magnify the 95% interval on a labeled detail scale. On a phone, open **Meridian / Menu** to navigate. Scroll wide tables horizontally.
+2. In Employee Experience, select business units or departments and a dimension. Favorability uses scores of at least four. Suppressed means stay hidden to prevent subtraction from earlier results.
+3. Compare all respondents with matched employees under Longitudinal Trends. Use Retention Insights to distinguish the original random split from employee-grouped and temporal evaluations.
+4. In AI Feedback Analysis, switch between themes and sentiment, then expand the evaluation table. All estimates describe automatically accepted held-out synthetic comments. No prediction was human verified.
+5. In Research & Measurement, select an item family to highlight its aligned factor alongside the other loadings. See Data Privacy & Governance for reporting restrictions.
+
+### Application architecture
+
+Streamlit runs [main.py](app/main.py) and [navigation.py](app/navigation.py). [release.py](app/release.py) checks a fixed set of 14 reviewed CSVs. [privacy.py](app/privacy.py) validates allowed comparisons. [views.py](app/views.py), [components.py](app/components.py) and [charts.py](app/charts.py) share the responsive [stylesheet](app/style.css), wave controls, reporting labels and Plotly chart settings across seven purpose-specific views. [Phase 4 documentation](docs/phase4.md) covers testing, packaging, data lineage, limitations and future work.
+
+Build the standalone local review package with `python -B tests/package_app.py` from the repository root. Extract `meridian-app.zip` and follow the same installation steps in its parent directory. Keep the hidden Streamlit configuration inside `app/`.
+
+Phase 5 will add a separate React frontend using the same validated aggregates and project attribution. Streamlit will remain independently runnable.
+
+### Application gallery
+
+| Page | Desktop | Phone |
+|---|---|---|
+| Executive Overview | [Desktop](docs/screenshots/overview.png) | [Phone](docs/screenshots/mobile/overview.png) |
+| Employee Experience | [Desktop](docs/screenshots/experience.png) | [Phone](docs/screenshots/mobile/experience.png) |
+| Longitudinal Trends | [Desktop](docs/screenshots/trends.png) | [Phone](docs/screenshots/mobile/trends.png) |
+| Retention Insights | [Desktop](docs/screenshots/retention.png) | [Phone](docs/screenshots/mobile/retention.png) |
+| AI Feedback Analysis | [Desktop](docs/screenshots/feedback.png) | [Phone](docs/screenshots/mobile/feedback.png) |
+| Research & Measurement | [Desktop](docs/screenshots/measurement.png) | [Phone](docs/screenshots/mobile/measurement.png) |
+| Data Privacy & Governance | [Desktop](docs/screenshots/governance.png) | [Phone](docs/screenshots/mobile/governance.png) |
+
+### Analytical releases
+
+- [Changelog](CHANGELOG.md) records phase dates and commits.
+- [Phase 2 methods](docs/phase2.md) document the three-of-four scoring rule and repeated-employee analysis. Revised grouped RMSE was 0.803 with no overlap. Historical row-split RMSE was 0.794 with 377 overlapping test records. The test samples differ.
+- [Phase 3 evaluation](docs/phase3.md) documents performance on new wording, review selection bias and privacy checks. The qualitative estimates cannot be generalized to the workforce.
+
+## Historical project foundation
+
+The remaining sections preserve the original analytical context and benchmark findings.
 
 ## Project Overview
 
@@ -72,7 +126,7 @@ The project includes:
 
 Statistical relationships are described as associations rather than causal effects.
 
-## Key Results
+## Historical baseline results
 
 The final analytical dataset contains **4,344 usable survey responses**, with **4,071 valid Intent to Stay observations**.
 
@@ -129,9 +183,13 @@ The project does not claim that synthetic findings generalize to real organizati
 ```text
 employee-listening-organizational-health/
 ├── README.md
+├── CHANGELOG.md
+├── app/                     # Streamlit and approved CSVs only
+├── tests/                   # App and browser QA
 ├── ai/
 │   ├── README.md
 │   ├── requirements.txt
+│   ├── phase3/
 │   ├── nlp/
 │   │   ├── 01_generate_employee_comments.py
 │   │   └── 02_validate_generated_employee_comments.py
@@ -148,6 +206,7 @@ employee-listening-organizational-health/
 │   └── private/              # Git-ignored individual-level test predictions
 ├── reports/
 └── scripts/
+    ├── phase2/
     ├── 01_generate_population.R
     ├── 02_generate_survey_population.R
     ├── 03_generate_survey_responses.R
@@ -164,4 +223,4 @@ employee-listening-organizational-health/
 
 - Individual-level predictions (`outputs/private/final_test_predictions.csv`) and linked synthetic employee comments (`ai/outputs/private/synthetic_employee_comments.csv`) are stored under Git-ignored `private/` directories.
 - Public `outputs/` contains only aggregated, non-identifiable analytical tables, including `reliability_summary.csv`, `factorability_diagnostics.csv`, `efa_loadings.csv`, and `prediction_calibration_summary.csv` (with `n < 10` values actively masked to `NA`).
-- Historical v1 baseline results remain preserved unchanged; Phase 2 adds employee-grouped and temporal validation. Phase 3 evaluates synthetic comment classification. Streamlit remains future work.
+- Historical v1 baseline results remain preserved unchanged; Phase 2 adds employee-grouped and temporal validation. Phase 3 evaluates synthetic comment classification. Phase 4 displays reviewed aggregate results in Streamlit.
