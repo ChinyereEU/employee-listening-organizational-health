@@ -1,0 +1,5 @@
+"label","n_a","n_b","count_a","count_b","pct_a","pct_b","change_pp","reporting_status","population","human_verified"
+"positive",345,294,134,115,38.8405797101449,39.1156462585034,0.275066548358474,"Fully reportable","tfidf_held_out_auto_accepted","no"
+"negative",345,294,75,80,21.7391304347826,27.2108843537415,5.47175391895889,"Fully reportable","tfidf_held_out_auto_accepted","no"
+"neutral",345,294,57,41,16.5217391304348,13.9455782312925,-2.57616089914226,"Fully reportable","tfidf_held_out_auto_accepted","no"
+"mixed",345,294,79,58,22.8985507246377,19.7278911564626,-3.17065956817509,"Fully reportable","tfidf_held_out_auto_accepted","no"

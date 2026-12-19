@@ -17,7 +17,7 @@
 # - Identification of areas with comparatively lower experience scores
 # 
 # Input:
-#   data/processed/survey-responses.xlsx
+#   data/processed/survey_responses.xlsx
 #   
 # Output:
 #   Analytical objects and model results used for downstream reporting.
@@ -138,24 +138,24 @@ business_unit_counts
 
 department_counts
 
-# Reportability flag
+# Three-tier reportability flag per docs/reporting_privacy_rules.md
+
+classify_reporting_status = function(n, min_n = minimum_reporting_n, caution_max = 19) {
+  dplyr::case_when(
+    n < min_n ~ "Suppressed",
+    n <= caution_max ~ "Reportable with caution",
+    TRUE ~ "Fully reportable"
+  )
+}
 
 business_unit_counts = business_unit_counts %>%
   mutate(
-    reporting_status = if_else(
-      usable_responses >= minimum_reporting_n,
-      "Reportable",
-      "Suppressed"
-    )
+    reporting_status = classify_reporting_status(usable_responses)
   )
 
 department_counts = department_counts %>%
   mutate(
-    reporting_status = if_else(
-      usable_responses >= minimum_reporting_n,
-      "Reportable",
-      "Suppressed"
-    )
+    reporting_status = classify_reporting_status(usable_responses)
   )
 
 business_unit_counts
@@ -760,9 +760,7 @@ abline(
 
 intent_predictions = predict(intent_model)
 
-intent_actual = analysis_data$intent_to_stay[
-  !is.na(analysis_data$intent_to_stay)
-]
+intent_actual = model.response(model.frame(intent_model))
 
 intent_rmse = sqrt(
   mean(

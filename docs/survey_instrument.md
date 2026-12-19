@@ -136,4 +136,4 @@ This item is optional and will be treated as a broad benchmark rather than inclu
 
 **Data source:** Synthetic employee survey data
 
-**Validation status:** Not yet psychometrically evaluated
+**Validation status:** Psychometrically evaluated on synthetic v1 data (`outputs/reliability_summary.csv`, `outputs/factorability_diagnostics.csv`, `outputs/efa_loadings.csv`); Cronbach's alpha `0.754–0.780`, overall KMO `0.90`, six-factor structure recovered via oblique EFA.

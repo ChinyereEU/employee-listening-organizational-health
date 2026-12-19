@@ -1,0 +1,8 @@
+"label","n_a","n_b","count_a","count_b","phase2_mean_a","phase2_mean_b","pct_a","pct_b","change_pp","reporting_status","population","human_verified"
+"engagement",345,294,80,102,3.00305741983594,2.99050127713921,23.1884057971014,34.6938775510204,11.505471753919,"Fully reportable","tfidf_held_out_auto_accepted","no"
+"manager_effectiveness",345,294,71,60,3.03443649373882,2.9903984637542,20.5797101449275,20.4081632653061,-0.171546879621413,"Fully reportable","tfidf_held_out_auto_accepted","no"
+"psychological_safety",345,294,37,25,3.00964402740542,3.01956313010082,10.7246376811594,8.50340136054422,-2.2212363206152,"Fully reportable","tfidf_held_out_auto_accepted","no"
+"growth_development",345,294,20,18,3.04440715883669,2.98423747799648,5.79710144927536,6.12244897959184,0.325347530316474,"Reportable with caution","tfidf_held_out_auto_accepted","no"
+"workload_sustainability",345,294,44,25,2.99575892857143,3.01460028721876,12.7536231884058,8.50340136054422,-4.25022182786158,"Fully reportable","tfidf_held_out_auto_accepted","no"
+"belonging",345,294,88,73,2.98293082886106,2.97749042145594,25.5072463768116,24.8299319727891,-0.677314404022479,"Fully reportable","tfidf_held_out_auto_accepted","no"
+"other",345,294,51,37,,,14.7826086956522,12.5850340136054,-2.19757468204673,"Fully reportable","tfidf_held_out_auto_accepted","no"

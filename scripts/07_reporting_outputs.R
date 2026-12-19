@@ -90,11 +90,34 @@ dim(report_data)
 
 # Verify
 
+minimum_reporting_n = 10
+
+classify_reporting_status = function(n, min_n = minimum_reporting_n, caution_max = 19) {
+  dplyr::case_when(
+    n < min_n ~ "Suppressed",
+    n <= caution_max ~ "Reportable with caution",
+    TRUE ~ "Fully reportable"
+  )
+}
+
+suppress_below_threshold = function(df, count_col, stat_cols, min_n = minimum_reporting_n) {
+  df %>%
+    mutate(
+      reporting_status = classify_reporting_status(.data[[count_col]], min_n = min_n),
+      across(
+        all_of(stat_cols),
+        ~ if_else(.data[[count_col]] < min_n, NA_real_, as.numeric(.x))
+      )
+    )
+}
+
 stopifnot(
   "Report data contains unusable responses." =
     all(
       report_data$usable_response == TRUE
-    )
+    ),
+  "Overall report population falls below minimum reporting threshold." =
+    nrow(report_data) >= minimum_reporting_n
 )
 
 # 6. Overall construct summary -----------------------------------
@@ -213,6 +236,10 @@ business_unit_report = report_data %>%
   relocate(
     usable_responses,
     .after = business_unit
+  ) %>%
+  suppress_below_threshold(
+    count_col = "usable_responses",
+    stat_cols = construct_names
   )
 
 business_unit_report
@@ -234,6 +261,7 @@ stopifnot(
 # 12. Business-unit construct visualization ----------------------
 
 business_unit_plot_data = business_unit_report %>%
+  filter(usable_responses >= minimum_reporting_n) %>%
   pivot_longer(
     cols = all_of(construct_names),
     names_to = "construct",
@@ -290,6 +318,10 @@ department_report = report_data %>%
   relocate(
     usable_responses,
     .after = department
+  ) %>%
+  suppress_below_threshold(
+    count_col = "usable_responses",
+    stat_cols = construct_names
   )
 
 department_report
@@ -307,8 +339,10 @@ stopifnot(
 )
 
 # 15. Department score ranges ------------------------------------
+# Exclude suppressed departments so suppressed scores never enter ranges/rankings.
 
 department_range_report = department_report %>%
+  filter(usable_responses >= minimum_reporting_n) %>%
   pivot_longer(
     cols = all_of(construct_names),
     names_to = "construct",
@@ -467,10 +501,10 @@ stopifnot(
     )
 )
 
-# 24. Load final test-set predictions -----------------------------
+# 24. Load final test-set predictions (private) -------------------
 
 final_test_predictions = read_csv(
-  "outputs/final_test_predictions.csv",
+  "outputs/private/final_test_predictions.csv",
   show_col_types = FALSE
 )
 
@@ -530,7 +564,8 @@ required_outputs = c(
   "outputs/final_model_coefficients_raw.csv",
   "outputs/final_model_coefficients_report.csv",
   "outputs/final_model_summary.csv",
-  "outputs/final_test_predictions.csv",
+  "outputs/prediction_calibration_summary.csv",
+  "outputs/private/final_test_predictions.csv",
   "figures/overall_employee_experience_scores.png",
   "figures/observed_vs_predicted_intent_to_stay.png"
 )

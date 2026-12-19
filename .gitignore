@@ -1,0 +1,59 @@
+# R
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+
+# RStudio
+*.Rproj.user
+.Rproj.user
+
+# Quarto and rendered files
+.quarto/
+_freeze/
+_site/
+.knit.md
+.utf8.md
+
+# Environment and secrets
+.Renviron
+.env
+.env.*
+
+# macOS
+.DS_Store
+
+# Temporary files
+*.tmp
+*.temp
+~$*
+
+# Word / Pages documents
+*.docx
+*.pages
+
+# Excel files
+*.xltx
+
+# Private / individual-level outputs (never commit)
+outputs/private/
+outputs/final_test_predictions.csv
+ai/outputs/private/
+
+# CSV files
+outputs/final_model_coefficients.csv
+
+# folders
+assets/
+data/raw/
+sql/
+tableau/
+
+# Python environment
+.venv/
+__pycache__/
+*.pyc
+
+# Dedicated local application environment
+.venv-platform/
+meridian-app.zip

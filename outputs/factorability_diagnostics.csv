@@ -1,0 +1,7 @@
+metric,value,correlation_method
+overall_kmo,0.8976191810140393,pairwise.complete.obs
+bartlett_chisq,13927.176712113498,complete.obs
+bartlett_df,276,complete.obs
+bartlett_p_value,0,complete.obs
+total_n,4344,all_usable_rows
+complete_case_n,2044,complete.obs

@@ -1,0 +1,9 @@
+R version 4.5.1 (2025-06-13)
+psych 2.6.3
+GPArotation 2025.3.1
+sandwich 3.1.1
+ggplot2 4.0.0
+ragg 1.5.0
+data/processed/survey_population.csv 4fa485b9e5adbbe372662419a89a287d
+data/processed/survey_responses.csv 78eddbbb4fe5799f3de43b30e2eeb4bc
+outputs/final_model_summary.csv 84e94a1059bb2ef9ff005ecdc0b962e0
