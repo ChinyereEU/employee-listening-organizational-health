@@ -2,6 +2,13 @@
 
 Dates use the project's local Git history (America/New_York).
 
+## 2026-12-19 · Phase 5 · React frontend
+
+- Added a separate seven-page React application with dated wave controls, interactive interval plots, responsive navigation and desktop and mobile screenshots.
+- Retained the original Meridian artwork and credited Chinyere E. Ugwuanyi in the application and About section. Identified Meridian as fictional and the data as synthetic.
+- Added the locked dependency install, build-time aggregate projection, production asset checks and keyboard, responsive and accessibility tests.
+- Documented launch and validation for both applications. The Phase 4 entry below records the Streamlit analytical prototype.
+
 ## 2026-12-18 · Phase 4 · Streamlit analytical prototype
 
 Branch `feature/phase-4-interactive-platform` from `2637d62`. Find the implementation commit with `git log -1 --format=%h --grep="^Phase 4: complete Meridian"`.

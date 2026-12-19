@@ -1,0 +1,472 @@
+:root {
+  --muted: #53647b;
+}
+main:focus {
+  outline: none;
+}
+nav {
+  position: relative;
+}
+.pagePicker {
+  border-bottom: 3px solid var(--accent);
+  padding-top: 3px;
+  color: var(--brand);
+}
+.destinations {
+  position: absolute;
+  display: grid;
+  top: 95%;
+  left: 0;
+  width: 285px;
+  background: white;
+  border: 1px solid var(--border);
+  box-shadow: 0 15px 40px #041e3c18;
+  border-radius: 12px;
+  padding: 6px;
+  gap: 1px;
+}
+.destinations a {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 12px;
+  border-radius: 7px;
+}
+.destinations a:hover,
+.destinations [aria-current] {
+  background: var(--track);
+  color: var(--accent);
+}
+nav [aria-current]:after {
+  display: none;
+}
+.bothDates,
+.period {
+  font-size: 12px;
+  color: var(--muted);
+}
+.bothDates {
+  display: flex;
+  gap: 16px;
+}
+.period button {
+  padding-inline: 12px;
+}
+.percentAxis {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 13% 3px 33%;
+  font-size: 11px;
+  color: var(--muted);
+}
+.percentAxis span {
+  width: 0;
+  display: flex;
+  justify-content: center;
+}
+.panelFoot,
+.legend,
+.report .panelHead {
+  flex-wrap: wrap;
+}
+.report {
+  padding-bottom: 23px;
+  margin-bottom: 20px;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.desc,
+.report details p {
+  color: var(--muted);
+  margin: 7px 0 15px;
+}
+.explain {
+  padding: 14px 16px;
+  border-radius: 9px;
+  background: #eef4fc;
+  margin-top: 15px;
+  color: #354f70;
+}
+.warn,
+.caution {
+  background: #fff6e6;
+  color: #794904;
+}
+.caution {
+  padding: 4px 7px;
+  border-radius: 4px;
+}
+.sheet {
+  overflow: auto;
+  margin: 12px 0 3px;
+}
+.sheet table {
+  margin: 0;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.sheet th,
+.sheet td {
+  padding: 12px 13px;
+}
+.sheet thead th {
+  background: #f3f6fb;
+  color: #4b607c;
+}
+.sheet th:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+}
+.sheet tbody th {
+  background: white;
+  font-size: 13px;
+  color: var(--brand);
+  font-weight: 530;
+}
+.sheet tr:hover > * {
+  background: #f6f9ff;
+}
+.sheet:focus-visible {
+  outline: 2px solid var(--accent);
+}
+.missing {
+  color: var(--muted);
+}
+.select {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  color: var(--muted);
+}
+.select select {
+  padding: 7px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  color: var(--ink);
+}
+.dimensions,
+.coverage,
+.rules {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+}
+.dimensions button,
+.rules > div {
+  padding: 14px;
+  text-align: left;
+  border-radius: 10px;
+  background: #f6f8fc;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  color: #405678;
+  font-size: 12px;
+}
+.dimensions button:hover,
+.dimensions button[aria-pressed="true"] {
+  background: #eaf0ff;
+  box-shadow: inset 0 0 0 1px #6786c9;
+}
+.dimensions strong,
+.rules strong {
+  font-size: 25px;
+  font-weight: 580;
+  color: var(--brand);
+  margin: 8px 0;
+}
+.dimensions small {
+  font-size: 11px;
+}
+.rules {
+  grid-template-columns: repeat(3, 1fr);
+}
+.rules > div {
+  justify-content: flex-start;
+  padding: 16px 22px;
+  font-size: 13px;
+}
+.rules b {
+  font-size: 15px;
+  color: var(--brand);
+  margin-bottom: 5px;
+}
+.coverage {
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+.coverage > div {
+  display: grid;
+  gap: 9px;
+}
+.track {
+  display: block;
+  height: 9px;
+  border-radius: 4px;
+  background: #e7edf6;
+  overflow: hidden;
+}
+.track > * {
+  display: block;
+  height: 100%;
+  background: var(--series);
+}
+.share {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.share .track {
+  width: clamp(80px, 12vw, 205px);
+}
+.heat {
+  display: block;
+  padding: 5px 12px;
+  border-radius: 5px;
+}
+.sheet td:has(.heat) {
+  padding: 2px;
+}
+.report details {
+  border-top: 1px solid var(--border);
+  margin-top: 12px;
+}
+.report summary {
+  cursor: pointer;
+  padding: 16px 0 6px;
+  font-size: 14px;
+  font-weight: 560;
+  color: var(--brand);
+}
+.report details[open] summary {
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+.plotCaption {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 10px 0;
+}
+.plotCaption span,
+.plotCaption button {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+.plotCaption button {
+  color: var(--accent);
+  font-weight: 550;
+}
+.rangeRow {
+  display: grid;
+  grid-template-columns: 25% 1fr 25%;
+  align-items: center;
+}
+.rangeRow > div:last-child,
+.rangeRow > span:last-child {
+  text-align: right;
+}
+.rangeData {
+  min-height: 56px;
+  border-top: 1px solid #edf1f6;
+  font-weight: 520;
+}
+.rangeData small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 430;
+}
+.series {
+  position: absolute;
+  left: 0;
+  width: 100%;
+}
+.alt .interval,
+.alt .interval:before,
+.alt .interval:after,
+.point.alt,
+.alt .point {
+  background: #ae601f;
+}
+.point.alt,
+.alt .point {
+  box-shadow: none;
+  border-radius: 1px;
+  rotate: 45deg;
+}
+.alt .point {
+  rotate: none;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+.valueLine {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  padding: 6px 0;
+  color: #183f84;
+}
+.valueLine.alt {
+  color: #8f501f;
+}
+@media (max-width: 1130px) {
+  .percentAxis {
+    margin-left: 36%;
+  }
+  .dimensions {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .rangeRow {
+    grid-template-columns: 26% 1fr 30%;
+  }
+}
+@media (max-width: 979px) {
+  .bothDates {
+    flex-direction: column;
+    gap: 4px;
+  }
+  .period button {
+    font-size: 11px;
+    padding-inline: 7px;
+  }
+  .rangeData > div:first-child {
+    padding-right: 18px;
+  }
+}
+@media (max-width: 767px) {
+  nav {
+    position: absolute;
+  }
+  .pagePicker {
+    display: none;
+  }
+  .destinations {
+    position: static;
+    box-shadow: none;
+    border: 0;
+    width: 100%;
+    padding: 0;
+  }
+  .expanded {
+    max-height: 82dvh;
+    overflow: auto;
+  }
+  .period {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .period .switch {
+    width: 100%;
+  }
+  .period button {
+    flex: 1;
+    padding: 4px 2px;
+    font-size: clamp(10px, 3vw, 13px);
+  }
+  .bothDates {
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-top: 12px;
+    gap: 8px;
+    font-size: 11px;
+  }
+  .percentAxis {
+    margin-inline: 40% 15%;
+  }
+  .percentAxis span:nth-child(even) {
+    display: none;
+  }
+  .rules,
+  .coverage {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .dimensions {
+    grid-template-columns: 1fr 1fr;
+  }
+  .dimensions button {
+    padding: 10px;
+  }
+  .report .panelHead {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .rangeRow {
+    grid-template-columns: 41% 1fr 24%;
+    font-size: 11px;
+  }
+  .rangeRow.axis {
+    font-size: 10px;
+  }
+  .rangeRow.axis div span:nth-child(even) {
+    display: none;
+  }
+  .rangeData {
+    min-height: 72px;
+  }
+  .rangeData small {
+    font-size: 10px;
+  }
+  .valueLine {
+    display: block;
+    font-size: 11px;
+  }
+  .valueLine small {
+    font-size: 9px;
+  }
+  .rangeRow:has(.alt) {
+    min-height: 100px;
+  }
+  .sheet th:first-child {
+    white-space: normal;
+    min-width: 105px;
+    max-width: 125px;
+    border-right: 1px solid var(--border);
+  }
+  .sheet td,
+  .sheet th,
+  .sheet tbody th {
+    font-size: 12px;
+    padding: 10px 7px;
+  }
+  .report:has(.sheet):before {
+    content: "Scroll wider tables horizontally →";
+    font-size: 11px;
+    color: var(--muted);
+    order: 5;
+    margin-top: 8px;
+  }
+}
+@media (max-width: 767px) {
+  .rangeHeading {
+    display: none;
+  }
+  .rangeRow.axis > div span:first-child {
+    transform: translate(0, -50%);
+  }
+  .rangeRow.axis > div span:last-child {
+    transform: translate(-100%, -50%);
+  }
+  .rangeRow.axis {
+    height: 33px;
+  }
+  .rangeRow {
+    grid-template-columns: 37% 1fr 28%;
+  }
+  .rangeData > div:first-child {
+    padding-right: 6px;
+  }
+  .valueLine small {
+    font-size: 10px;
+  }
+  .sheet th button {
+    text-align: left;
+  }
+  .share .track {
+    display: none;
+  }
+}

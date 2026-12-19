@@ -10,11 +10,33 @@ Meridian Workforce Solutions is a fictional organization. Chinyere E. Ugwuanyi c
 
 ## Meridian listening platform
 
+Both applications present the same reviewed Meridian aggregate release. The React frontend and the Streamlit analytical prototype each have their own local launch command.
+
+| Application | Location | Local address | Guide |
+|---|---|---|---|
+| React, Phase 5 | `web/` | [127.0.0.1:4173](http://127.0.0.1:4173/) | [Architecture and release checks](docs/phase5.md) |
+| Streamlit, Phase 4 | `app/` | [127.0.0.1:8501](http://127.0.0.1:8501/) | [Prototype documentation](docs/phase4.md) |
+
+### React frontend
+
+From the repository root, install the locked dependencies and build the production bundle. Node.js 26.7 and npm 11.19 were used for release validation.
+
+```sh
+cd web
+npm ci
+npm test
+npm run preview
+```
+
+Choose a page from the current page name in the header or from the mobile menu. Only `web/dist/` is needed to serve the built frontend. See the desktop and mobile screenshots and interaction checks in the [React validation report](web/VALIDATION.md).
+
+### Streamlit analytical prototype
+
 **Phase 4 is the completed Streamlit prototype.** Explore two synthetic employee survey waves through seven pages covering participation, experience, change, intent to stay, experimental text analysis, measurement and privacy. The platform reads precomputed aggregate results. The full repository contains synthetic employee-level source files and historical artifacts, so distribute only the app package.
 
 ![Meridian executive overview](docs/screenshots/overview.png)
 
-### Install and launch
+#### Install and launch Streamlit
 
 From the project root, use a dedicated Python 3.12 environment. The following commands work on macOS or Linux.
 
@@ -28,7 +50,7 @@ python -m streamlit run main.py --server.address 127.0.0.1 --server.port 8501
 
 Open [Meridian locally](http://127.0.0.1:8501). Stop with Control-C. Start inside app/ so Streamlit loads its local configuration. The dashboard requires no paid services, R runtime or language model installation.
 
-### Using the app
+#### Using Streamlit
 
 1. Start on Executive Overview and choose a survey wave. The choice carries across Experience and Measurement. Hover over a dimension or focus it with Tab to magnify the 95% interval on a labeled detail scale. On a phone, open **Meridian / Menu** to navigate. Scroll wide tables horizontally.
 2. In Employee Experience, select business units or departments and a dimension. Favorability uses scores of at least four. Suppressed means stay hidden to prevent subtraction from earlier results.
@@ -36,15 +58,13 @@ Open [Meridian locally](http://127.0.0.1:8501). Stop with Control-C. Start insid
 4. In AI Feedback Analysis, switch between themes and sentiment, then expand the evaluation table. All estimates describe automatically accepted held-out synthetic comments. No prediction was human verified.
 5. In Research & Measurement, select an item family to highlight its aligned factor alongside the other loadings. See Data Privacy & Governance for reporting restrictions.
 
-### Application architecture
+#### Streamlit architecture
 
 Streamlit runs [main.py](app/main.py) and [navigation.py](app/navigation.py). [release.py](app/release.py) checks a fixed set of 14 reviewed CSVs. [privacy.py](app/privacy.py) validates allowed comparisons. [views.py](app/views.py), [components.py](app/components.py) and [charts.py](app/charts.py) share the responsive [stylesheet](app/style.css), wave controls, reporting labels and Plotly chart settings across seven purpose-specific views. [Phase 4 documentation](docs/phase4.md) covers testing, packaging, data lineage, limitations and future work.
 
 Build the standalone local review package with `python -B tests/package_app.py` from the repository root. Extract `meridian-app.zip` and follow the same installation steps in its parent directory. Keep the hidden Streamlit configuration inside `app/`.
 
-Phase 5 will add a separate React frontend using the same validated aggregates and project attribution. Streamlit will remain independently runnable.
-
-### Application gallery
+#### Streamlit application gallery
 
 | Page | Desktop | Phone |
 |---|---|---|
@@ -185,6 +205,7 @@ employee-listening-organizational-health/
 ├── README.md
 ├── CHANGELOG.md
 ├── app/                     # Streamlit and approved CSVs only
+├── web/                     # React, aggregate projection and release tests
 ├── tests/                   # App and browser QA
 ├── ai/
 │   ├── README.md
@@ -223,4 +244,4 @@ employee-listening-organizational-health/
 
 - Individual-level predictions (`outputs/private/final_test_predictions.csv`) and linked synthetic employee comments (`ai/outputs/private/synthetic_employee_comments.csv`) are stored under Git-ignored `private/` directories.
 - Public `outputs/` contains only aggregated, non-identifiable analytical tables, including `reliability_summary.csv`, `factorability_diagnostics.csv`, `efa_loadings.csv`, and `prediction_calibration_summary.csv` (with `n < 10` values actively masked to `NA`).
-- Historical v1 baseline results remain preserved unchanged; Phase 2 adds employee-grouped and temporal validation. Phase 3 evaluates synthetic comment classification. Phase 4 displays reviewed aggregate results in Streamlit.
+- Historical v1 baseline results remain preserved unchanged; Phase 2 adds employee-grouped and temporal validation. Phase 3 evaluates synthetic comment classification. Phases 4 and 5 display reviewed aggregate results in Streamlit and React.
