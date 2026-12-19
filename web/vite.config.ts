@@ -1,10 +1,11 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwind from "@tailwindcss/vite";
-export default defineConfig({
+import { pagesBase } from "./scripts/pages-base.mjs";
+export default defineConfig(({ mode }) => ({
   plugins: [react(), tailwind()],
   publicDir: false,
-  base: "./",
+  base: mode === "pages" ? pagesBase : "./",
   build: {
     sourcemap: false,
     rollupOptions: {
@@ -18,4 +19,4 @@ export default defineConfig({
     },
   },
   server: { host: "127.0.0.1", fs: { strict: true, allow: ["."] } },
-});
+}));

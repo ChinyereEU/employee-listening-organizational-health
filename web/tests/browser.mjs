@@ -1,6 +1,8 @@
 import { chromium } from "playwright-core";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { pagesBase } from "../scripts/pages-base.mjs";
+const base = process.env.MERIDIAN_PAGES_TEST === "1" ? pagesBase : "/";
 const root = "http://127.0.0.1:" + (process.env.MERIDIAN_TEST_PORT ?? "4173");
 const data = JSON.parse(readFileSync("src/generated/overview.json"));
 const browser = await chromium.launch({ channel: "chrome" });
@@ -17,11 +19,17 @@ try {
       const url = new URL(r.url());
       if (
         url.origin !== root ||
-        !/^\/(assets\/[^/]+\.(js|css|woff2|png))?$/.test(url.pathname)
+        !url.pathname.startsWith(base) ||
+        !/^(assets\/[^/]+\.(js|css|woff2|png))?$/.test(
+          url.pathname.slice(base.length),
+        )
       )
         errors.push(url.href);
     });
-    await page.goto(root, { waitUntil: "networkidle" });
+    page.on("response", (r) => {
+      if (r.status() >= 400) errors.push(r.status() + " " + r.url());
+    });
+    await page.goto(root + base, { waitUntil: "networkidle" });
     const button = (name) => page.getByRole("button", { name, exact: true });
     const close = async () => {
       await button("Close").click();
@@ -38,7 +46,7 @@ try {
         ),
         "overflow at " + width,
       );
-    if (width === 1440 || width === 390)
+    if (base === "/" && (width === 1440 || width === 390))
       await page.screenshot({
         path: "screenshots/" + (width === 1440 ? "desktop" : "mobile") + ".png",
         fullPage: true,
@@ -101,7 +109,7 @@ try {
             (v > 0 ? "+" : "−") + Math.abs(v).toFixed(3),
           );
         }
-        if (width === 1440) {
+        if (base === "/" && width === 1440) {
           await page.mouse.move(0, 0);
           await page.evaluate(() => window.scrollTo(0, 0));
           await page.screenshot({
@@ -185,7 +193,7 @@ try {
       await page.evaluate(() => scrollTo(0, 0));
       await assertFits();
       if ([1440, 390].includes(width)) {
-        if (key !== "overview")
+        if (base === "/" && key !== "overview")
           await page.screenshot({
             path:
               "screenshots/" + key + (width === 390 ? "-mobile" : "") + ".png",
@@ -241,6 +249,16 @@ try {
     }
 
     assert.deepEqual(errors, []);
+    if (base !== "/") {
+      await page.reload({ waitUntil: "networkidle" });
+      await page
+        .getByRole("heading", {
+          name: "Data privacy & governance",
+          exact: true,
+        })
+        .waitFor();
+      assert.deepEqual(errors, []);
+    }
     console.log(width, "OK");
     await page.close();
   }

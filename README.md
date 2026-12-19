@@ -30,6 +30,8 @@ npm run preview
 
 Choose a page from the current page name in the header or from the mobile menu. Only `web/dist/` is needed to serve the built frontend. See the desktop and mobile screenshots and interaction checks in the [React validation report](web/VALIDATION.md).
 
+For release setup and rollback, see the [GitHub Pages runbook](docs/deployment.md) and [draft v2.0 release notes](docs/release-v2.0.md).
+
 ### Streamlit analytical prototype
 
 **Phase 4 is the completed Streamlit prototype.** Explore two synthetic employee survey waves through seven pages covering participation, experience, change, intent to stay, experimental text analysis, measurement and privacy. The platform reads precomputed aggregate results. The full repository contains synthetic employee-level source files and historical artifacts, so distribute only the app package.
