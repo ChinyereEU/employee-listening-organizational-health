@@ -2,6 +2,8 @@
 
 A synthetic employee-listening analytics project examining employee experience, organizational differences, survey measurement quality, and associations with intent to stay.
 
+**[Open the live Meridian application](https://chinyereeu.github.io/employee-listening-organizational-health/)** · [v2.0.0 release](https://github.com/ChinyereEU/employee-listening-organizational-health/releases/tag/v2.0.0)
+
 ## About the Project
 
 **Chinyere E. Ugwuanyi** · [GitHub repository](https://github.com/ChinyereEU/employee-listening-organizational-health) · [LinkedIn](https://www.linkedin.com/in/chinyere-ugwuanyi)
@@ -30,7 +32,7 @@ npm run preview
 
 Choose a page from the current page name in the header or from the mobile menu. Only `web/dist/` is needed to serve the built frontend. See the desktop and mobile screenshots and interaction checks in the [React validation report](web/VALIDATION.md).
 
-For release setup and rollback, see the [GitHub Pages runbook](docs/deployment.md) and [draft v2.0 release notes](docs/release-v2.0.md).
+For release setup and rollback, see the [GitHub Pages runbook](docs/deployment.md) and [v2.0.0 release notes](docs/release-v2.0.md).
 
 ### Streamlit analytical prototype
 

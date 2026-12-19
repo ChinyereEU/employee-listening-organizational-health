@@ -2,6 +2,12 @@
 
 Dates use the project's local Git history (America/New_York).
 
+## 2026-12-19 · v2.0.0 · GitHub Pages launch
+
+- Deployed the seven-page React platform on December 19, 2026 at 06:34 UTC from `0df546934a8b3726ad165301326f2ed05e07d6ce`. [Live application](https://chinyereeu.github.io/employee-listening-organizational-health/) · [Deployment run](https://github.com/ChinyereEU/employee-listening-organizational-health/actions/runs/50454901057)
+- Verified public navigation, filters, charts and asset loading at five viewport widths. All seven public files matched the audited production build byte for byte.
+- Published the release at the deployed revision. The Streamlit prototype remains available for local use. [v2.0.0 release](https://github.com/ChinyereEU/employee-listening-organizational-health/releases/tag/v2.0.0)
+
 ## 2026-12-19 · Phase 5 · React frontend
 
 - Added a separate seven-page React application with dated wave controls, interactive interval plots, responsive navigation and desktop and mobile screenshots.

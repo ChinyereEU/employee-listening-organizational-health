@@ -2,6 +2,8 @@
 
 Chinyere E. Ugwuanyi created this independent analytics portfolio for the fictional Meridian Workforce Solutions. All survey responses and comments are synthetic. The original Meridian artwork, attribution and links appear in the React interface. The Streamlit prototype has its own local runtime and packaging workflow. [React guide](../web/README.md) · [Streamlit guide](phase4.md)
 
+The public React application was deployed on December 19, 2026 at 06:34 UTC from `0df546934a8b3726ad165301326f2ed05e07d6ce`. [Open the live Meridian application](https://chinyereeu.github.io/employee-listening-organizational-health/) · [Deployment run](https://github.com/ChinyereEU/employee-listening-organizational-health/actions/runs/50454901057)
+
 ## Architecture and design
 
 React and TypeScript implement seven hash-routed pages in `web/`. Hash routes support direct links on static hosts. The header groups the seven routes under the current page name, with a compact menu on phones. App state shares the selected wave on pages that offer a wave control. Shared components implement accessible controls, native dialogs, focusable tables and interval plots. Tailwind provides layout utilities. Interface styles share the navy `#041E3C` tokens and locally hosted Inter font. Recharts renders the department participation bars. Interval plots use a labeled detail scale and offer the full domain for the score or change being displayed.
